@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}About — Kaizentrix Global Solutions Private Limited{% endblock %}
+
+{% block content %}
+<!-- Page Heading -->
+<section class="dot-matrix border-b border-slate-200 py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-8 space-y-5">
+      <div class="text-xs font-bold uppercase tracking-widest text-blue-600">Our Story &amp; Identity</div>
+      <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-950 leading-tight">
+        About Kaizentrix Global Solutions Private Limited
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        Our name combines "Kaizen", the Japanese philosophy of continuous improvement, with "-trix", an agent who achieves. We apply that approach to cloud infrastructure, cybersecurity, AI and software delivery, improving how technology supports day-to-day business.
+      </p>
+      <p class="text-base text-slate-600 leading-relaxed">
+        Our architects, security engineers and AI specialists work with clients to understand their systems and business priorities. We plan changes carefully, communicate progress and review results with the teams who use what we build.
+      </p>
+    </div>
+
+    <div class="lg:col-span-4 bento-blue p-7 sm:p-8 space-y-5">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-mono uppercase tracking-widest text-blue-100">Name Meaning</span>
+        <svg viewBox="0 0 64 64" class="w-12 h-12">
+          <circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-dasharray="5 4" class="kx-radar-arm"/>
+          <circle cx="32" cy="32" r="10" fill="#FFFFFF" opacity="0.9"/>
+          <text x="32" y="35.5" text-anchor="middle" fill="#1D4ED8" font-size="8" font-weight="900" font-family="ui-monospace, monospace">KX</text>
+        </svg>
+      </div>
+      <div class="space-y-3">
+        <div class="rounded-xl bg-white/15 border border-white/20 p-4">
+          <div class="text-lg font-black">Kaizen</div>
+          <div class="text-xs text-blue-50 mt-0.5">Japanese philosophy of continuous improvement</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/35 border border-white/15 p-4">
+          <div class="text-lg font-black">-trix</div>
+          <div class="text-xs text-blue-50 mt-0.5">An agent who achieves</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Company Statistics -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 relative z-10">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    {% for s in stats %}
+      <div data-tilt class="{% if forloop.counter|divisibleby:2 %}bento-dark{% else %}bento-card{% endif %} p-6 reveal">
+        <div data-counter="{{ s.value }}" class="text-3xl sm:text-4xl font-black {% if forloop.counter|divisibleby:2 %}text-blue-400{% else %}text-slate-950{% endif %}">
+          {{ s.value }}
+        </div>
+        <div class="text-sm font-medium mt-1 {% if forloop.counter|divisibleby:2 %}text-slate-300{% else %}text-slate-600{% endif %}">
+          {{ s.label }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Our Values -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-20 space-y-10">
+  <div class="max-w-2xl space-y-2 reveal">
+    <div class="text-xs font-bold uppercase tracking-widest text-blue-600">What Guides Us</div>
+    <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-950">Our Values</h2>
+    <p class="text-slate-600">Six values guide how we make decisions, deliver projects and work with clients.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for v in values %}
+      <article data-tilt class="{% if forloop.counter == 4 %}bento-dark{% else %}bento-card{% endif %} p-7 space-y-3 reveal">
+        <div class="font-mono text-xs font-bold {% if forloop.counter == 4 %}text-blue-400{% else %}text-blue-600{% endif %}">{{ v.num }}</div>
+        <h3 class="text-xl font-extrabold {% if forloop.counter == 4 %}text-white{% else %}text-slate-950{% endif %}">{{ v.title }}</h3>
+        <p class="text-sm leading-relaxed {% if forloop.counter == 4 %}text-slate-300{% else %}text-slate-600{% endif %}">{{ v.description }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

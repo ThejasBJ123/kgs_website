@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Insights &amp; Blog — Kaizentrix Global Solutions{% endblock %}
+
+{% block content %}
+<section class="dot-matrix border-b border-slate-200 py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+    <div class="text-xs font-bold uppercase tracking-widest text-blue-600">Knowledge Hub</div>
+    <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-950">Insights &amp; Blog</h1>
+    <p class="text-base sm:text-lg text-slate-600 max-w-2xl">
+      Articles on cloud, security, AI and the technology our teams work with.
+    </p>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {% for article in articles %}
+      <article data-tilt class="{% if forloop.first %}bento-dark{% else %}bento-card{% endif %} p-8 flex flex-col justify-between gap-6 reveal">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-lg {% if forloop.first %}bg-blue-600 text-white{% else %}bg-blue-50 text-blue-700 border border-blue-100{% endif %}">
+              {{ article.num }} · {{ article.category }}
+            </span>
+            <span class="{% if forloop.first %}text-slate-400{% else %}text-slate-500{% endif %}">
+              {{ article.date }} · {{ article.read_time }}
+            </span>
+          </div>
+
+          <!-- 2D Editorial Cover Art -->
+          <div class="kx-2d-stage {% if forloop.first %}bg-slate-900/90 border-white/10{% else %}bg-slate-50{% endif %} p-3">
+            {% if article.num == '01' %}
+              <svg viewBox="0 0 320 84" class="w-full h-20 block"><path d="M56 42 H264" stroke="#38BDF8" stroke-width="2" class="kx-wave-line"/><circle cx="70" cy="42" r="10" fill="#2563EB"/><circle cx="160" cy="42" r="18" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3" class="kx-radar-arm"/><circle cx="160" cy="42" r="8" fill="#FFFFFF"/><circle cx="250" cy="42" r="10" fill="#2563EB" class="kx-node-blink"/></svg>
+            {% elif article.num == '02' %}
+              <svg viewBox="0 0 320 84" class="w-full h-20 block"><rect x="36" y="14" width="248" height="56" rx="8" fill="#0F172A"/><rect x="54" y="28" width="84" height="6" rx="3" fill="#38BDF8"/><rect x="54" y="42" width="172" height="6" rx="3" fill="#2563EB"/><rect x="54" y="54" width="112" height="6" rx="3" fill="#64748B"/></svg>
+            {% elif article.num == '03' %}
+              <svg viewBox="0 0 320 84" class="w-full h-20 block"><rect x="64" y="24" width="28" height="46" rx="5" fill="#94A3B8" class="kx-bar-anim"/><rect x="108" y="34" width="28" height="36" rx="5" fill="#3B82F6" class="kx-bar-anim kx-bar-d1"/><rect x="152" y="42" width="28" height="28" rx="5" fill="#2563EB" class="kx-bar-anim kx-bar-d2"/><rect x="196" y="48" width="28" height="22" rx="5" fill="#0F172A" class="kx-bar-anim kx-bar-d3"/><polyline points="68,18 122,26 166,34 210,40" fill="none" stroke="#2563EB" stroke-width="2" class="kx-wave-line"/></svg>
+            {% else %}
+              <svg viewBox="0 0 320 84" class="w-full h-20 block"><circle cx="160" cy="42" r="28" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="5 3" class="kx-radar-arm"/><path d="M160 18 L182 28 V46 C182 58 172 65 160 68 C148 65 138 58 138 46 V28 Z" fill="#0F172A" stroke="#2563EB" stroke-width="2"/><circle cx="160" cy="42" r="5" fill="#38BDF8" class="kx-node-blink"/></svg>
+            {% endif %}
+          </div>
+          <h2 class="text-2xl font-extrabold leading-snug {% if forloop.first %}text-white{% else %}text-slate-950{% endif %}">
+            {{ article.title }}
+          </h2>
+          <p class="text-sm leading-relaxed {% if forloop.first %}text-slate-300{% else %}text-slate-600{% endif %}">
+            {{ article.summary }}
+          </p>
+        </div>
+        <div>
+          <a href="{% url 'blog_detail' article.slug %}" class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition {% if forloop.first %}bg-blue-600 hover:bg-blue-500 text-white{% else %}bg-slate-950 hover:bg-blue-600 text-white{% endif %}">
+            Read article <span>→</span>
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

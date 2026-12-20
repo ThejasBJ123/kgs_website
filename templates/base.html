@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Kaizentrix Global Solutions Private Limited{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}" />
+</head>
+<body class="bg-white text-slate-950 antialiased flex flex-col min-h-screen">
+  <!-- Scroll Progress Indicator -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-blue-600 via-sky-400 to-slate-950 z-[60] pointer-events-none"></div>
+
+  <!-- Common Header / Navigation Bar -->
+  <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
+    <nav class="glass-nav max-w-7xl mx-auto rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="{% url 'home' %}" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="nav-brand-badge w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center font-black text-sm tracking-tight shadow-sm group-hover:bg-blue-600 transition">
+          KX
+        </span>
+        <div class="leading-tight">
+          <div class="nav-brand-title text-sm font-black tracking-tight text-slate-950">Kaizentrix</div>
+          <div class="nav-brand-sub text-[10px] font-semibold uppercase tracking-widest text-slate-500">Global Solutions</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="nav-links hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <a href="{% url 'home' %}" class="px-3 py-1.5 rounded-lg transition {% if active_page == 'home' %}nav-active bg-slate-100 text-slate-950 font-semibold{% else %}hover:text-slate-950 hover:bg-slate-50{% endif %}">Home</a>
+        <a href="{% url 'services' %}" class="px-3 py-1.5 rounded-lg transition {% if active_page == 'services' %}nav-active bg-slate-100 text-slate-950 font-semibold{% else %}hover:text-slate-950 hover:bg-slate-50{% endif %}">Services</a>
+        <a href="{% url 'products' %}" class="px-3 py-1.5 rounded-lg transition {% if active_page == 'products' %}nav-active bg-slate-100 text-slate-950 font-semibold{% else %}hover:text-slate-950 hover:bg-slate-50{% endif %}">Products</a>
+        <a href="{% url 'projects' %}" class="px-3 py-1.5 rounded-lg transition {% if active_page == 'projects' %}nav-active bg-slate-100 text-slate-950 font-semibold{% else %}hover:text-slate-950 hover:bg-slate-50{% endif %}">Projects</a>
+        <a href="{% url 'internships' %}" class="px-3 py-1.5 rounded-lg transition {% if active_page == 'internships' %}nav-active bg-slate-100 text-slate-950 font-semibold{% else %}hover:text-slate-950 hover:bg-slate-50{% endif %}">Internships</a>
+        <a href="{% url 'about' %}" class="px-3 py-1.5 rounded-lg transition {% if active_page == 'about' %}nav-active bg-slate-100 text-slate-950 font-semibold{% else %}hover:text-slate-950 hover:bg-slate-50{% endif %}">About</a>
+        <a href="{% url 'blog' %}" class="px-3 py-1.5 rounded-lg transition {% if active_page == 'blog' %}nav-active bg-slate-100 text-slate-950 font-semibold{% else %}hover:text-slate-950 hover:bg-slate-50{% endif %}">Blog</a>
+        <a href="{% url 'contact' %}" class="px-3 py-1.5 rounded-lg transition {% if active_page == 'contact' %}nav-active bg-slate-100 text-slate-950 font-semibold{% else %}hover:text-slate-950 hover:bg-slate-50{% endif %}">Contact</a>
+      </div>
+
+      <!-- CTA + Command Trigger + Mobile Trigger -->
+      <div class="flex items-center gap-2">
+        <button type="button" data-open-cmd title="Quick Navigate (Ctrl+K)" class="nav-cmd-btn hidden xl:inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 px-3 py-2 text-xs font-medium transition">
+          <span>Search</span>
+          <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[10px] text-slate-500">Ctrl K</kbd>
+        </button>
+        <a href="{% url 'consultation' %}" data-magnetic data-cursor-label="BOOK" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-sm font-semibold shadow-sm shadow-blue-600/25 transition">
+          Book Consultation
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white text-slate-900">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass-nav rounded-2xl p-4 space-y-1 text-sm font-medium max-h-[80svh] overflow-y-auto">
+      <a href="{% url 'home' %}" class="block px-3.5 py-2.5 rounded-lg {% if active_page == 'home' %}nav-active bg-slate-100 text-slate-950 font-semibold{% endif %}">Home</a>
+      <a href="{% url 'services' %}" class="block px-3.5 py-2.5 rounded-lg {% if active_page == 'services' %}nav-active bg-slate-100 text-slate-950 font-semibold{% endif %}">Services</a>
+      <a href="{% url 'products' %}" class="block px-3.5 py-2.5 rounded-lg {% if active_page == 'products' %}nav-active bg-slate-100 text-slate-950 font-semibold{% endif %}">Products</a>
+      <a href="{% url 'projects' %}" class="block px-3.5 py-2.5 rounded-lg {% if active_page == 'projects' %}nav-active bg-slate-100 text-slate-950 font-semibold{% endif %}">Projects</a>
+      <a href="{% url 'internships' %}" class="block px-3.5 py-2.5 rounded-lg {% if active_page == 'internships' %}nav-active bg-slate-100 text-slate-950 font-semibold{% endif %}">Internships</a>
+      <a href="{% url 'about' %}" class="block px-3.5 py-2.5 rounded-lg {% if active_page == 'about' %}nav-active bg-slate-100 text-slate-950 font-semibold{% endif %}">About</a>
+      <a href="{% url 'blog' %}" class="block px-3.5 py-2.5 rounded-lg {% if active_page == 'blog' %}nav-active bg-slate-100 text-slate-950 font-semibold{% endif %}">Blog</a>
+      <a href="{% url 'contact' %}" class="block px-3.5 py-2.5 rounded-lg {% if active_page == 'contact' %}nav-active bg-slate-100 text-slate-950 font-semibold{% endif %}">Contact</a>
+      <a href="{% url 'consultation' %}" class="block text-center mt-2 rounded-xl bg-blue-600 text-white px-4 py-3 font-semibold">Book Consultation</a>
+    </div>
+  </header>
+
+  <!-- Flash Messages -->
+  {% if messages %}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-4 w-full space-y-2">
+      {% for message in messages %}
+        <div data-toast class="transition duration-300 rounded-xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3 {% if message.tags == 'success' %}bg-blue-50 border-blue-200 text-blue-900{% elif message.tags == 'error' %}bg-slate-950 border-slate-800 text-white{% else %}bg-slate-50 border-slate-200 text-slate-800{% endif %}">
+          <span>{{ message }}</span>
+          <button type="button" onclick="this.parentElement.remove()" class="text-xs opacity-60 hover:opacity-100">Dismiss</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Common Footer — Animated Obsidian Luxury Finale -->
+  <footer class="kx-footer text-slate-200 mt-0">
+    <div class="kx-footer-top-beam" aria-hidden="true"></div>
+    <div class="kx-footer-aurora" aria-hidden="true"></div>
+    <div class="kx-footer-aurora-2" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <!-- Company Information + Live Bengaluru IST Clock -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-sm shadow-lg shadow-blue-600/35">KX</span>
+            <div class="leading-tight">
+              <div class="text-sm font-black text-white">Kaizentrix Global Solutions Private Limited</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Cloud infrastructure, cybersecurity, AI and software services for business teams.
+          </p>
+          <div class="pt-2">
+            <div class="kx-clock-box">
+              <div class="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-blue-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400 pulse-dot"></span>
+                Based in Bengaluru, India · IST
+              </div>
+              <div id="kxLiveClock" class="text-2xl sm:text-3xl font-black font-mono tracking-tight text-white tabular-nums">--:--:--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-blue-400">Quick Links</h3>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li><a href="{% url 'services' %}" class="kx-footer-link">Services</a></li>
+            <li><a href="{% url 'products' %}" class="kx-footer-link">Products</a></li>
+            <li><a href="{% url 'projects' %}" class="kx-footer-link">Projects</a></li>
+            <li><a href="{% url 'internships' %}" class="kx-footer-link">Internship Opportunities</a></li>
+            <li><a href="{% url 'about' %}" class="kx-footer-link">About Us</a></li>
+            <li><a href="{% url 'blog' %}" class="kx-footer-link">Insights &amp; Blog</a></li>
+            <li><a href="{% url 'contact' %}" class="kx-footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-blue-400">Contact Information</h3>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li><a href="mailto:enquiry@kaizentrixglobal.com" class="kx-footer-link">enquiry@kaizentrixglobal.com</a></li>
+            <li>080-23143355 / +91 91879 80031</li>
+            <li class="text-slate-400 leading-relaxed">
+              100 DC Complex, Chandra Layout,<br />
+              Vijayanagar, Bengaluru, Karnataka 560056
+            </li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-blue-400">Newsletter</h3>
+          <p class="text-sm text-slate-400">Cloud, security and AI updates from our team.</p>
+          <form method="post" action="{% url 'newsletter_subscribe' %}" class="flex flex-col gap-2">
+            {% csrf_token %}
+            <input type="email" name="email" required placeholder="Enter your email"
+                   class="w-full rounded-xl border border-slate-700/80 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition" />
+            <button type="submit" data-magnetic class="rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2.5 shadow-lg shadow-blue-600/25 transition">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Monumental Shimmering Brand Watermark -->
+      <div class="kx-footer-watermark" aria-hidden="true">KAIZENTRIX</div>
+
+      <!-- Copyright + Smooth Back to Top -->
+      <div class="mt-4 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div>&copy; 2026 Kaizentrix Global Solutions Private Limited. All rights reserved.</div>
+        <div class="flex items-center gap-6">
+          <a href="{% url 'contact' %}" class="hover:text-white transition">Privacy Policy</a>
+          <a href="{% url 'contact' %}" class="hover:text-white transition">Terms of Service</a>
+          <button type="button" id="backToTopBtn" data-magnetic class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-blue-600 hover:border-blue-500 text-slate-200 hover:text-white px-3.5 py-1.5 font-semibold transition">
+            Top ↑
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll-to-Top (Progress Ring) + Animated WhatsApp Button -->
+  <div class="kx-fab-stack" aria-label="Quick Actions">
+    <button type="button" id="kxFloatTop" class="kx-fab-top" aria-label="Scroll to top" title="Back to top" data-cursor-label="TOP">
+      <svg class="kx-top-ring" viewBox="0 0 50 50" aria-hidden="true">
+        <circle cx="25" cy="25" r="22" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.5"></circle>
+        <circle id="kxTopProgressRing" cx="25" cy="25" r="22" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="138.23" stroke-dashoffset="138.23"></circle>
+      </svg>
+      <svg class="kx-top-arrow w-4 h-4 relative z-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6" />
+      </svg>
+    </button>
+
+    <div class="kx-fab-wa-wrap">
+      <span class="kx-fab-wa-label">Chat on WhatsApp</span>
+      <a href="https://wa.me/919187980031?text=Hello%20Kaizentrix%20Global%20Solutions%2C%20I%20would%20like%20to%20discuss%20your%20services."
+         target="_blank"
+         rel="noopener noreferrer"
+         id="kxFloatWhatsApp"
+         class="kx-fab-wa"
+         aria-label="Chat with Kaizentrix on WhatsApp"
+         data-cursor-label="CHAT">
+        <svg class="w-6 h-6 relative z-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Ctrl+K Command Palette Quick Navigator -->
+  <div id="cmdPaletteBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-start justify-center pt-20 sm:pt-28 px-4 z-[100]">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-100">
+        <span class="text-blue-600 font-mono text-sm font-bold">&gt;_</span>
+        <input id="cmdPaletteInput" type="text" placeholder="Jump to any page, service, or program..." class="w-full text-sm text-slate-950 placeholder:text-slate-400 focus:outline-none" />
+        <button id="cmdPaletteClose" type="button" class="text-[10px] font-mono px-2 py-1 rounded bg-slate-100 text-slate-500 hover:text-slate-900">ESC</button>
+      </div>
+      <div class="p-2 max-h-80 overflow-y-auto space-y-0.5 text-sm">
+        <a href="{% url 'home' %}" data-search="home continuous innovation hire train deploy" class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 font-medium transition"><span>Home</span><span class="text-xs font-mono text-slate-400">/</span></a>
+        <a href="{% url 'services' %}" data-search="services cloud security ai managed it consulting talent" class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 font-medium transition"><span>Services &amp; Talent-as-a-Service</span><span class="text-xs font-mono text-slate-400">/services/</span></a>
+        <a href="{% url 'products' %}" data-search="products conversational agentic ai saas aiops" class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 font-medium transition"><span>Proprietary Products</span><span class="text-xs font-mono text-slate-400">/products/</span></a>
+        <a href="{% url 'projects' %}" data-search="projects portfolio case studies blueprints" class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 font-medium transition"><span>Projects &amp; Portfolio</span><span class="text-xs font-mono text-slate-400">/projects/</span></a>
+        <a href="{% url 'internships' %}" data-search="internships python java data engineering ai ml apply" class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 font-medium transition"><span>Internship Opportunities</span><span class="text-xs font-mono text-slate-400">/internships/</span></a>
+        <a href="{% url 'about' %}" data-search="about kaizentrix values experience" class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 font-medium transition"><span>About Kaizentrix</span><span class="text-xs font-mono text-slate-400">/about/</span></a>
+        <a href="{% url 'blog' %}" data-search="blog insights articles cloud ai security" class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 font-medium transition"><span>Insights &amp; Blog</span><span class="text-xs font-mono text-slate-400">/blog/</span></a>
+        <a href="{% url 'contact' %}" data-search="contact bengaluru office phone email" class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 font-medium transition"><span>Contact Us</span><span class="text-xs font-mono text-slate-400">/contact/</span></a>
+        <a href="{% url 'consultation' %}" data-search="book consultation call architects" class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl text-blue-700 bg-blue-50/70 font-semibold transition"><span>Book a Free Consultation</span><span class="text-xs font-mono text-blue-500">→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trending Motion Stack: Three.js + GLSL Aurora Shader + Lenis + GSAP + Interactions -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="{% static 'js/three-hero.js' %}"></script>
+  <script defer src="{% static 'js/morph-particles.js' %}"></script>
+  <script defer src="{% static 'js/app.js' %}"></script>
+  <script defer src="{% static 'js/interactions.js' %}"></script>
+  <script defer src="{% static 'js/scroll-choreography.js' %}"></script>
+</body>
+</html>

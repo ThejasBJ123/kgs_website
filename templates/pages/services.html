@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block title %}Our Services — Kaizentrix Global Solutions{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Animated 2D Systems Architecture Diagram -->
+<section class="dot-matrix border-b border-slate-200 py-14 sm:py-20 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-7 space-y-4">
+      <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-blue-600">
+        <span class="w-2 h-2 rounded-full bg-blue-600 pulse-dot"></span>
+        Capabilities &amp; Delivery
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-950">Our Services</h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        We help you plan, implement and manage cloud, security, data and software systems. Explore each service to see what our team provides.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="#services-grid" class="rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 text-sm font-semibold transition">Explore 7 Services</a>
+        <a href="#talent" class="rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-950 px-5 py-2.5 text-sm font-semibold transition">Talent-as-a-Service ↓</a>
+      </div>
+    </div>
+
+    <!-- Animated 2D Systems Schematic -->
+    <div class="lg:col-span-5">
+      <div class="bento-dark p-4 sm:p-5">
+        <svg viewBox="0 0 420 260" class="w-full h-auto block" role="img" aria-label="2D Enterprise Systems Schematic">
+          <rect width="420" height="260" rx="14" fill="#09090B"/>
+          <path d="M0 65 H420 M0 130 H420 M0 195 H420 M105 0 V260 M210 0 V260 M315 0 V260" stroke="#1E293B" stroke-width="1"/>
+          <!-- Animated Data Flow Paths -->
+          <path d="M98 78 L210 130 L322 78 M98 182 L210 130 L322 182" fill="none" stroke="#2563EB" stroke-width="2" class="kx-wave-line"/>
+          <!-- Center Core -->
+          <circle cx="210" cy="130" r="34" fill="#2563EB"/>
+          <circle cx="210" cy="130" r="44" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 4" class="kx-radar-arm"/>
+          <text x="210" y="128" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900" font-family="ui-monospace, monospace">KX</text>
+          <text x="210" y="140" text-anchor="middle" fill="#DBEAFE" font-size="8" font-family="ui-monospace, monospace">CORE</text>
+          <!-- 4 Nodes -->
+          <g transform="translate(36, 48)">
+            <rect width="98" height="44" rx="10" fill="#111827" stroke="#38BDF8" stroke-width="1.2"/>
+            <text x="49" y="20" text-anchor="middle" fill="#38BDF8" font-size="8.5" font-weight="700" font-family="ui-monospace, monospace">CLOUD</text>
+            <text x="49" y="34" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="system-ui">Multi-Region</text>
+          </g>
+          <g transform="translate(286, 48)">
+            <rect width="98" height="44" rx="10" fill="#111827" stroke="#2563EB" stroke-width="1.2"/>
+            <text x="49" y="20" text-anchor="middle" fill="#60A5FA" font-size="8.5" font-weight="700" font-family="ui-monospace, monospace">SECURITY</text>
+            <text x="49" y="34" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="system-ui">Zero Trust</text>
+          </g>
+          <g transform="translate(36, 168)">
+            <rect width="98" height="44" rx="10" fill="#111827" stroke="#2563EB" stroke-width="1.2"/>
+            <text x="49" y="20" text-anchor="middle" fill="#60A5FA" font-size="8.5" font-weight="700" font-family="ui-monospace, monospace">DATA &amp; AI</text>
+            <text x="49" y="34" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="system-ui">Agentic Ops</text>
+          </g>
+          <g transform="translate(286, 168)">
+            <rect width="98" height="44" rx="10" fill="#111827" stroke="#38BDF8" stroke-width="1.2"/>
+            <text x="49" y="20" text-anchor="middle" fill="#38BDF8" font-size="8.5" font-weight="700" font-family="ui-monospace, monospace">DELIVERY</text>
+            <text x="49" y="34" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="system-ui">24/7 SLA</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Category Filter Bar -->
+<section id="services-grid" class="max-w-7xl mx-auto px-4 sm:px-6 pt-12">
+  <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-5" id="svcFilters">
+    <button type="button" data-filter="all" class="kx-filter-pill active px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 transition">All Services (7)</button>
+    <button type="button" data-filter="cloud-sec" class="kx-filter-pill px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-500 transition">Cloud &amp; Security</button>
+    <button type="button" data-filter="data-ai" class="kx-filter-pill px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-500 transition">Data &amp; AI</button>
+    <button type="button" data-filter="eng-ops" class="kx-filter-pill px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-500 transition">Engineering &amp; IT</button>
+  </div>
+</section>
+
+<!-- 7 Core Services Bento Grid with Unique Animated 2D Designs -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for s in services %}
+      <article id="{{ s.slug }}"
+               data-svc-cat="{% if s.slug == 'cloud-infrastructure' or s.slug == 'security-compliance' %}cloud-sec{% elif s.slug == 'data-ai' %}data-ai{% else %}eng-ops{% endif %}"
+               data-tilt
+               class="svc-card {% if s.dark %}bento-dark{% else %}bento-card{% endif %} p-6 sm:p-7 flex flex-col justify-between gap-6 {% if forloop.last %}md:col-span-2 lg:col-span-3{% endif %} reveal">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg {% if s.dark %}bg-blue-600 text-white{% else %}bg-blue-50 text-blue-700 border border-blue-100{% endif %}">
+              {{ s.num }}
+            </span>
+            <span class="text-[10px] font-mono uppercase tracking-widest {% if s.dark %}text-blue-300{% else %}text-slate-400{% endif %}">Kaizentrix Service</span>
+          </div>
+
+          <!-- Distinct Animated 2D Illustration per Service -->
+          <div class="kx-2d-stage {% if s.dark %}bg-slate-900/90 border-white/10{% else %}bg-slate-50{% endif %} p-3">
+            {% if s.slug == 'cloud-infrastructure' %}
+              <svg viewBox="0 0 280 96" class="w-full h-24 block">
+                <rect x="26" y="54" width="228" height="22" rx="7" fill="#0F172A"/>
+                <rect x="52" y="30" width="176" height="20" rx="7" fill="#2563EB"/>
+                <rect x="86" y="10" width="108" height="16" rx="6" fill="#38BDF8"/>
+                <line x1="140" y1="26" x2="140" y2="54" stroke="#FFFFFF" stroke-width="2" class="kx-wave-line"/>
+                <circle cx="48" cy="65" r="3" fill="#38BDF8" class="kx-node-blink"/>
+                <circle cx="60" cy="65" r="3" fill="#2563EB" class="kx-node-blink kx-node-d1"/>
+              </svg>
+            {% elif s.slug == 'security-compliance' %}
+              <svg viewBox="0 0 280 96" class="w-full h-24 block">
+                <circle cx="140" cy="48" r="36" fill="none" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="140" cy="48" r="24" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 4" class="kx-radar-arm"/>
+                <path d="M140 20 L164 30 V50 C164 65 152 75 140 80 C128 75 116 65 116 50 V30 Z" fill="#2563EB" opacity="0.25" stroke="#38BDF8" stroke-width="2"/>
+                <path d="M131 49 L138 56 L151 41" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {% elif s.slug == 'data-ai' %}
+              <svg viewBox="0 0 280 96" class="w-full h-24 block">
+                <path d="M40 48 Q95 16 140 48 T240 48" fill="none" stroke="#2563EB" stroke-width="2.2" class="kx-wave-line"/>
+                <path d="M40 48 Q95 80 140 48 T240 48" fill="none" stroke="#0EA5E9" stroke-width="1.8" class="kx-wave-line"/>
+                <circle cx="40" cy="48" r="6" fill="#0F172A"/>
+                <circle cx="140" cy="48" r="8" fill="#2563EB" class="kx-node-blink"/>
+                <circle cx="240" cy="48" r="6" fill="#38BDF8" class="kx-node-blink kx-node-d2"/>
+              </svg>
+            {% elif s.slug == 'managed-it-services' %}
+              <svg viewBox="0 0 280 96" class="w-full h-24 block">
+                <rect x="28" y="20" width="224" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <polyline points="46,54 84,54 98,32 114,66 130,42 152,54 196,54 210,36 226,54 238,54" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" class="kx-wave-line"/>
+                <circle cx="238" cy="54" r="4" fill="#2563EB" class="kx-node-blink"/>
+              </svg>
+            {% elif s.slug == 'business-consulting' %}
+              <svg viewBox="0 0 280 96" class="w-full h-24 block">
+                <rect x="64" y="46" width="22" height="32" rx="4" fill="#CBD5E1" class="kx-bar-anim"/>
+                <rect x="100" y="34" width="22" height="44" rx="4" fill="#94A3B8" class="kx-bar-anim kx-bar-d1"/>
+                <rect x="136" y="24" width="22" height="54" rx="4" fill="#3B82F6" class="kx-bar-anim kx-bar-d2"/>
+                <rect x="172" y="14" width="22" height="64" rx="4" fill="#0F172A" class="kx-bar-anim kx-bar-d3"/>
+                <line x1="46" y1="78" x2="234" y2="78" stroke="#0F172A" stroke-width="1.5"/>
+              </svg>
+            {% elif s.slug == 'product-development' %}
+              <svg viewBox="0 0 280 96" class="w-full h-24 block">
+                <rect x="34" y="14" width="212" height="68" rx="10" fill="#111827" stroke="#334155"/>
+                <circle cx="52" cy="28" r="3" fill="#38BDF8"/><circle cx="63" cy="28" r="3" fill="#2563EB"/><circle cx="74" cy="28" r="3" fill="#475569"/>
+                <rect x="52" y="42" width="76" height="6" rx="3" fill="#38BDF8"/>
+                <rect x="52" y="54" width="142" height="6" rx="3" fill="#2563EB"/>
+                <rect x="52" y="66" width="108" height="6" rx="3" fill="#64748B"/>
+              </svg>
+            {% else %}
+              <svg viewBox="0 0 640 84" class="w-full h-20 block">
+                <line x1="60" y1="42" x2="580" y2="42" stroke="#2563EB" stroke-width="2" class="kx-wave-line"/>
+                <g transform="translate(60, 42)"><circle r="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><text y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#0F172A" font-family="ui-monospace, monospace">01</text></g>
+                <g transform="translate(230, 42)"><circle r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><text y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#1D4ED8" font-family="ui-monospace, monospace">02</text></g>
+                <g transform="translate(405, 42)"><circle r="14" fill="#2563EB"/><text y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF" font-family="ui-monospace, monospace">03</text></g>
+                <g transform="translate(580, 42)"><circle r="14" fill="#09090B"/><text y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#38BDF8" font-family="ui-monospace, monospace">04</text></g>
+              </svg>
+            {% endif %}
+          </div>
+
+          <h2 class="text-xl font-extrabold {% if s.dark %}text-white{% else %}text-slate-950{% endif %}">{{ s.title }}</h2>
+          <p class="text-sm leading-relaxed {% if s.dark %}text-slate-300{% else %}text-slate-600{% endif %}">{{ s.description }}</p>
+        </div>
+
+        {% if s.slug == 'internship-programs' %}
+          <a href="{% url 'internships' %}" class="text-sm font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1.5">Explore Internship Programs →</a>
+        {% else %}
+          <a href="{% url 'consultation' %}" class="text-sm font-semibold inline-flex items-center gap-1.5 {% if s.dark %}text-blue-400 hover:text-blue-300{% else %}text-blue-600 hover:text-blue-700{% endif %}">Discuss this service →</a>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Talent-as-a-Service -->
+<section id="talent" class="fine-grid border-y border-slate-200 py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+    <div class="max-w-2xl space-y-2 reveal">
+      <div class="text-xs font-bold uppercase tracking-widest text-blue-600">Talent-as-a-Service</div>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-950">Skilled Workforce, On Demand</h2>
+      <p class="text-slate-600">
+        Add experienced technology professionals to your team or engage specialists to lead a project. We match candidates to the skills and working arrangements you need.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for role in talent_roles %}
+        <div class="bento-card p-6 space-y-3 reveal">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 font-mono text-xs font-black flex items-center justify-center">0{{ forloop.counter }}</div>
+          <h3 class="text-lg font-extrabold text-slate-950">{{ role.title }}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">{{ role.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Connected Animated 4-Step How It Works Rail -->
+    <div class="pt-8 space-y-6 reveal">
+      <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-950">How It Works</h3>
+      <div class="kx-pipe-rail-light">
+        <div class="kx-pipe-beam"></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {% for step in talent_steps %}
+          <div class="{% if forloop.counter == 2 %}bento-blue{% else %}bento-card{% endif %} p-6 space-y-3">
+            <div class="font-mono text-sm font-black {% if forloop.counter == 2 %}text-blue-100{% else %}text-blue-600{% endif %}">{{ step.num }}</div>
+            <h4 class="text-base font-extrabold {% if forloop.counter == 2 %}text-white{% else %}text-slate-950{% endif %}">{{ step.title }}</h4>
+            <p class="text-sm leading-relaxed {% if forloop.counter == 2 %}text-blue-50{% else %}text-slate-600{% endif %}">{{ step.description }}</p>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="pt-4">
+        <a href="{% url 'consultation' %}" data-magnetic class="inline-flex items-center gap-2 rounded-xl bg-slate-950 hover:bg-blue-600 text-white px-6 py-3 text-sm font-semibold transition">
+          Discuss Staffing Needs <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const pills = document.querySelectorAll("#svcFilters .kx-filter-pill");
+    const cards = document.querySelectorAll(".svc-card");
+    pills.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        pills.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        cards.forEach((c) => {
+          c.style.display = f === "all" || c.dataset.svcCat === f ? "" : "none";
+        });
+      });
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+{% block title %}Internship Opportunities — Kaizentrix Global Solutions{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="dot-matrix border-b border-slate-200 py-16 sm:py-22">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-7 space-y-5">
+      <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">KAIZENTRIX / EARLY CAREERS</div>
+      <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-950">Internship Opportunities</h1>
+      <p class="text-xl font-bold text-blue-600">Turn Your Skills Into Real Experience.</p>
+      <p class="text-base text-slate-600 leading-relaxed max-w-xl">
+        Work on practical projects, learn from experienced mentors and get familiar with the tools technology teams use.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="#programs" class="rounded-xl bg-slate-950 hover:bg-blue-600 text-white px-6 py-3 text-sm font-semibold transition">Explore Internship Programs</a>
+        <a href="#apply" class="rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 text-sm font-semibold shadow-md shadow-blue-600/20 transition">Apply Now</a>
+      </div>
+    </div>
+
+    <!-- Visual Section Bento Box -->
+    <div class="lg:col-span-5 bento-dark p-6 sm:p-8 space-y-5 lev-a">
+      <div class="flex items-center justify-between text-[10px] font-mono text-blue-400">
+        <span>01 / 04 FOUR PRACTICAL TECHNOLOGY PATHS</span>
+        <span>EST. KGS / 01</span>
+      </div>
+      <div class="text-2xl font-black tracking-tight text-white">BUILD WHAT'S NEXT</div>
+      <div class="text-xs font-semibold uppercase tracking-widest text-slate-400">TECHNOLOGY, IN PRACTICE</div>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-mono text-white">APPLICATIONS</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-mono text-white">DATA SYSTEMS</span>
+        <span class="px-2.5 py-1 rounded-lg bg-blue-600/30 border border-blue-500/40 text-[11px] font-mono text-blue-300">CLOUD</span>
+        <span class="px-2.5 py-1 rounded-lg bg-blue-600/30 border border-blue-500/40 text-[11px] font-mono text-blue-300">INTELLIGENCE</span>
+      </div>
+      <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-[10px] font-mono text-slate-400">
+        <span>KX / SYSTEMS 01</span>
+        <span>PROJECTS · MENTORSHIP · EXPOSURE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 00 — INTERACTIVE 3D MORPHING DECK: AI TRAINING · MODELING · BUILDING · DEPLOYMENT -->
+<section class="bg-[#050508] text-white py-20 border-b border-slate-800/80 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+      <div class="space-y-2 max-w-2xl">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400">Interactive Student &amp; AI Lab</div>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white">AI Training · Modeling · Deploy</h2>
+      </div>
+      <p class="text-sm text-slate-400 max-w-sm">
+        Hover or tap each stage to watch the 3D particle sculpture morph across the full student AI engineering journey.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left: Brand-New Three.js Morphing Particle Sculpture -->
+      <div class="lg:col-span-4 flex flex-col items-center justify-center">
+        <div id="kxStudentMorph" class="w-full max-w-[340px] h-[250px] sm:h-[320px] lg:h-[360px]"></div>
+        <div class="text-[11px] font-mono uppercase tracking-widest text-sky-300/75 text-center">Real-Time 3D Neural &amp; Deploy Morph</div>
+      </div>
+
+      <!-- Right: Cyan/Blue Expandable Student AI Accordion Deck -->
+      <div class="lg:col-span-8">
+        <div class="am-deck">
+          <div class="am-student-card active" data-shape="neural" data-cursor-label="TRAIN">
+            <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-sky-200">01</span><span class="am-chevron text-base font-light opacity-80">+</span></div>
+            <div class="space-y-3">
+              <h3 class="text-lg sm:text-xl font-extrabold leading-tight">AI Training</h3>
+              <div class="am-expanded space-y-3">
+                <p class="text-xs sm:text-sm text-sky-50 leading-relaxed">Master core Python, datasets, neural network foundations, and mentor-led lab exercises from day one.</p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white/15">Python</span><span class="px-2 py-0.5 rounded bg-white/15">Data Prep</span><span class="px-2 py-0.5 rounded bg-white/15">Mentors</span>
+                </div>
+                <a href="?program=ai-ml#apply" class="inline-block text-xs font-bold text-white underline underline-offset-4">Apply for AI / ML →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="am-student-card" data-shape="torus" data-cursor-label="MODEL">
+            <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-sky-400">02</span><span class="am-chevron text-base font-light opacity-80">+</span></div>
+            <div class="space-y-3">
+              <h3 class="text-lg sm:text-xl font-extrabold leading-tight">AI Modeling</h3>
+              <div class="am-expanded space-y-3">
+                <p class="text-xs sm:text-sm text-sky-50 leading-relaxed">Train, tune, and evaluate machine learning, deep learning, and Generative AI models on real business problems.</p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white/15">ML</span><span class="px-2 py-0.5 rounded bg-white/15">Deep Learning</span><span class="px-2 py-0.5 rounded bg-white/15">Gen AI</span>
+                </div>
+                <a href="#programs" class="inline-block text-xs font-bold text-white underline underline-offset-4">View Tracks →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="am-student-card" data-shape="pyramid" data-cursor-label="BUILD">
+            <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-sky-400">03</span><span class="am-chevron text-base font-light opacity-80">+</span></div>
+            <div class="space-y-3">
+              <h3 class="text-lg sm:text-xl font-extrabold leading-tight">Build Projects</h3>
+              <div class="am-expanded space-y-3">
+                <p class="text-xs sm:text-sm text-sky-50 leading-relaxed">Combine APIs, databases, full-stack interfaces, and AI workflows into portfolio-ready projects reviewed like real sprints.</p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white/15">REST APIs</span><span class="px-2 py-0.5 rounded bg-white/15">Django</span><span class="px-2 py-0.5 rounded bg-white/15">Spring</span>
+                </div>
+                <a href="#programs" class="inline-block text-xs font-bold text-white underline underline-offset-4">Explore Stack →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="am-student-card" data-shape="spiral" data-cursor-label="DEPLOY">
+            <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-sky-400">04</span><span class="am-chevron text-base font-light opacity-80">+</span></div>
+            <div class="space-y-3">
+              <h3 class="text-lg sm:text-xl font-extrabold leading-tight">Deployment</h3>
+              <div class="am-expanded space-y-3">
+                <p class="text-xs sm:text-sm text-sky-50 leading-relaxed">Test, package, and deploy working applications and models onto modern cloud platforms—ready to demo in interviews.</p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white/15">AWS</span><span class="px-2 py-0.5 rounded bg-white/15">Azure</span><span class="px-2 py-0.5 rounded bg-white/15">GCP</span>
+                </div>
+                <a href="#apply" class="inline-block text-xs font-bold text-white underline underline-offset-4">Start Journey →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 — THE KAIZENTRIX APPROACH -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-8">
+  <div class="max-w-2xl space-y-2 reveal">
+    <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">01 – THE KAIZENTRIX APPROACH</div>
+    <h2 class="text-3xl sm:text-4xl font-black text-slate-950">Learning Through Practical Work</h2>
+    <p class="text-slate-600">Use what you learn in projects, review your progress with mentors and practise working as part of a team.</p>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {% for item in approach %}
+      <div class="bento-card p-6 space-y-3 reveal">
+        <span class="font-mono text-xs font-bold text-blue-600">{{ item.num }}</span>
+        <h3 class="text-lg font-extrabold text-slate-950">{{ item.title }}</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">{{ item.description }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- 02 — FOUR WAYS INTO TECHNOLOGY -->
+<section id="programs" class="fine-grid border-y border-slate-200 py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+    <div class="max-w-2xl space-y-2 reveal">
+      <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">02 – FOUR WAYS INTO TECHNOLOGY</div>
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-950">Choose Your Internship Program</h2>
+      <p class="text-slate-600">Four programs covering web development, data systems and AI. Choose the area you want to practise.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {% for prog in programs %}
+        <article data-tilt class="{% if forloop.counter == 4 %}bento-dark{% else %}bento-card{% endif %} p-8 flex flex-col justify-between gap-6 reveal">
+          <div class="space-y-4">
+            <div class="text-xs font-mono font-bold {% if forloop.counter == 4 %}text-blue-400{% else %}text-blue-600{% endif %}">
+              {{ prog.num }} – {{ prog.title }}
+            </div>
+
+            <!-- 2D Animated Track Graphic -->
+            <div class="kx-2d-stage {% if forloop.counter == 4 %}bg-slate-900/90 border-white/10{% else %}bg-slate-50{% endif %} p-2.5">
+              {% if prog.slug == 'python-full-stack' %}
+                <svg viewBox="0 0 280 64" class="w-full h-16 block"><rect x="20" y="14" width="108" height="36" rx="7" fill="#0F172A"/><rect x="34" y="24" width="56" height="5" rx="2.5" fill="#38BDF8"/><rect x="34" y="34" width="76" height="5" rx="2.5" fill="#2563EB"/><line x1="128" y1="32" x2="178" y2="32" stroke="#2563EB" stroke-width="2" class="kx-wave-line"/><rect x="178" y="14" width="82" height="36" rx="7" fill="#2563EB"/><text x="219" y="36" text-anchor="middle" fill="#FFF" font-size="10" font-weight="800" font-family="ui-monospace, monospace">DJANGO</text></svg>
+              {% elif prog.slug == 'java-full-stack' %}
+                <svg viewBox="0 0 280 64" class="w-full h-16 block"><rect x="24" y="18" width="66" height="28" rx="6" fill="#0F172A"/><text x="57" y="36" text-anchor="middle" fill="#38BDF8" font-size="9.5" font-weight="800" font-family="ui-monospace, monospace">JAVA</text><line x1="90" y1="32" x2="128" y2="32" stroke="#2563EB" stroke-width="2" class="kx-wave-line"/><rect x="128" y="14" width="128" height="36" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/><text x="192" y="36" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="800" font-family="ui-monospace, monospace">SPRING BOOT</text></svg>
+              {% elif prog.slug == 'data-engineering' %}
+                <svg viewBox="0 0 280 64" class="w-full h-16 block"><rect x="42" y="34" width="26" height="20" rx="4" fill="#CBD5E1" class="kx-bar-anim"/><rect x="82" y="24" width="26" height="30" rx="4" fill="#60A5FA" class="kx-bar-anim kx-bar-d1"/><rect x="122" y="16" width="26" height="38" rx="4" fill="#2563EB" class="kx-bar-anim kx-bar-d2"/><rect x="162" y="10" width="26" height="44" rx="4" fill="#0F172A" class="kx-bar-anim kx-bar-d3"/><text x="228" y="36" text-anchor="middle" fill="#2563EB" font-size="9.5" font-weight="800" font-family="ui-monospace, monospace">SPARK</text></svg>
+              {% else %}
+                <svg viewBox="0 0 280 64" class="w-full h-16 block"><path d="M24 32 Q80 6 140 32 T256 32" fill="none" stroke="#38BDF8" stroke-width="2.2" class="kx-wave-line"/><circle cx="62" cy="24" r="5" fill="#2563EB" class="kx-node-blink"/><circle cx="140" cy="32" r="8" fill="#38BDF8" class="kx-node-blink kx-node-d1"/><circle cx="218" cy="40" r="5" fill="#FFFFFF" class="kx-node-blink kx-node-d2"/></svg>
+              {% endif %}
+            </div>
+
+            <h3 class="text-2xl font-black">{{ prog.title }}</h3>
+            <p class="text-sm leading-relaxed {% if forloop.counter == 4 %}text-slate-300{% else %}text-slate-600{% endif %}">
+              {{ prog.description }}
+            </p>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider mb-2 {% if forloop.counter == 4 %}text-slate-400{% else %}text-slate-500{% endif %}">
+                Technology Exposure
+              </div>
+              <div class="flex flex-wrap gap-2">
+                {% for t in prog.tech %}
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium {% if forloop.parentloop.counter == 4 %}bg-white/10 text-white{% else %}bg-slate-100 text-slate-800{% endif %}">{{ t }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          <a href="?program={{ prog.slug }}#apply" class="text-sm font-semibold inline-flex items-center gap-1.5 {% if forloop.counter == 4 %}text-blue-400 hover:text-blue-300{% else %}text-blue-600 hover:text-blue-700{% endif %}">
+            Explore Program <span>→</span>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="bento-blue px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <span class="text-sm font-medium">A practical experience shaped around your chosen technology.</span>
+      <a href="#apply" class="text-sm font-bold underline underline-offset-4 whitespace-nowrap">Have a program in mind? Apply here</a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 & 04 — Experience & Progression -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-16">
+  <div class="space-y-8 reveal">
+    <div class="space-y-2 max-w-2xl">
+      <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">03 – LEARNING BY DOING</div>
+      <h2 class="text-3xl font-black text-slate-950">What You’ll Experience</h2>
+      <p class="text-slate-600">Develop your understanding step by step and build projects you can explain and demonstrate.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      {% for e in experience %}
+        <div class="bento-card p-5 space-y-2">
+          <div class="font-mono text-xs font-bold text-blue-600">0{{ e.num }}</div>
+          <h3 class="text-base font-extrabold text-slate-950">{{ e.title }}</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">{{ e.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- 04 Progression -->
+  <div class="bento-dark p-8 sm:p-10 space-y-6 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-400">04 – YOUR PROGRESSION</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">From Learning to Practical Experience</h2>
+        <p class="text-sm text-slate-300 max-w-2xl">Practise new skills, build a project and work through feedback with a mentor before presenting what you have delivered.</p>
+      </div>
+      <a href="{% url 'contact' %}" class="text-sm font-semibold text-blue-400 hover:text-blue-300 whitespace-nowrap">Talk to Our Team →</a>
+    </div>
+    <div class="kx-pipe-rail">
+      <div class="kx-pipe-beam"></div>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      {% for step in progression %}
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 text-center">
+          <div class="text-[10px] font-mono text-blue-400 mb-1">0{{ forloop.counter }}</div>
+          <div class="text-sm font-bold text-white">{{ step }}</div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="text-[11px] font-mono uppercase tracking-widest text-slate-400 pt-2">KAIZENTRIX – LEARN / BUILD / GROW</div>
+  </div>
+
+  <!-- 05 & 06 Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bento-card p-8 space-y-5 reveal">
+      <div class="space-y-1">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">05 – A PLACE TO START</div>
+        <h2 class="text-2xl font-black text-slate-950">Who Can Apply?</h2>
+        <p class="text-sm text-slate-600">Wherever you are in your technology journey, bring your curiosity and a willingness to learn.</p>
+      </div>
+      <ul class="space-y-2.5 text-sm text-slate-700">
+        {% for item in who_can_apply %}
+          <li class="flex items-start gap-2.5"><span class="text-blue-600 font-bold">0{{ forloop.counter }}.</span><span>{{ item }}</span></li>
+        {% endfor %}
+      </ul>
+      <a href="{% url 'contact' %}" class="inline-block text-sm font-semibold text-blue-600">Questions before applying? Talk to our team →</a>
+    </div>
+
+    <div class="bento-card p-8 space-y-5 reveal">
+      <div class="space-y-1">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">06 – WHAT YOU TAKE WITH YOU</div>
+        <h2 class="text-2xl font-black text-slate-950">What You Get From Our Internship</h2>
+        <p class="text-sm text-slate-600">Put your learning into practice.</p>
+      </div>
+      <ul class="space-y-2.5 text-sm text-slate-700">
+        {% for item in what_you_get %}
+          <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-md bg-blue-50 text-blue-600 text-xs font-bold flex items-center justify-center shrink-0">✓</span><span>{{ item }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Application Form Section -->
+<section id="apply" class="fine-grid border-t border-slate-200 py-20">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-5 space-y-4">
+      <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">TAKE THE NEXT STEP</div>
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-950">Apply for an Internship</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Tell us a little about yourself and the program you’re interested in. Our team will review your application and reach out.
+      </p>
+      <div class="bento-dark p-5 space-y-1.5">
+        <div class="text-xs font-bold text-blue-400">Direct to our team</div>
+        <p class="text-xs text-slate-300">Your details are only used to follow up on this application.</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 bento-card p-6 sm:p-8 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-slate-950">INTERNSHIP APPLICATION</span>
+        <span class="text-xs text-slate-500">* Required fields</span>
+      </div>
+
+      <form method="post" action="{% url 'internships' %}#apply" class="space-y-4">
+        {% csrf_token %}
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Full name *</label>
+          {{ form.full_name }}
+          {{ form.full_name.errors }}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email address *</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Mobile number *</label>
+            {{ form.mobile_number }}
+            {{ form.mobile_number.errors }}
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Program *</label>
+          {{ form.program }}
+          {{ form.program.errors }}
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Education <span class="text-slate-400 font-normal">(Optional)</span></label>
+          {{ form.education }}
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">What would you like us to know? <span class="text-slate-400 font-normal">(Optional)</span></label>
+          {{ form.notes }}
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white py-3 text-sm font-semibold shadow-md shadow-blue-600/20 transition">
+          Submit application
+        </button>
+        <p class="text-xs text-slate-500 text-center">
+          Submitting this form does not guarantee selection. We’ll contact you using the details provided.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

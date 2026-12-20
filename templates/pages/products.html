@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Proprietary Products — Kaizentrix Global Solutions{% endblock %}
+
+{% block content %}
+<!-- Page Heading with 2D Product Ecosystem Graphic -->
+<section class="dot-matrix border-b border-slate-200 py-14 sm:py-20 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-7 space-y-4">
+      <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-blue-600">
+        <span class="w-2 h-2 rounded-full bg-blue-600 pulse-dot"></span>
+        Product Ecosystem
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-950">Proprietary Products</h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        Products for customer support, software teams, cloud operations and security. See how each helps with a specific technology task.
+      </p>
+    </div>
+
+    <div class="lg:col-span-5">
+      <div class="bento-card p-4 bg-white">
+        <svg viewBox="0 0 380 180" class="w-full h-auto block" role="img" aria-label="2D Product Modules">
+          <rect width="380" height="180" rx="14" fill="#F8FAFC"/>
+          <path d="M90 90 L190 46 L290 90 L190 134 Z" fill="none" stroke="#2563EB" stroke-width="1.8" class="kx-wave-line"/>
+          <rect x="44" y="68" width="92" height="44" rx="10" fill="#09090B"/>
+          <text x="90" y="94" text-anchor="middle" fill="#38BDF8" font-size="9.5" font-weight="800" font-family="ui-monospace, monospace">AGENTIC AI</text>
+          <rect x="144" y="24" width="92" height="44" rx="10" fill="#2563EB"/>
+          <text x="190" y="50" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" font-family="ui-monospace, monospace">SAAS CORE</text>
+          <rect x="244" y="68" width="92" height="44" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="290" y="94" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="800" font-family="ui-monospace, monospace">AIOPS</text>
+          <rect x="144" y="112" width="92" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="190" y="138" text-anchor="middle" fill="#2563EB" font-size="9.5" font-weight="800" font-family="ui-monospace, monospace">SECURITY</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Category Filter Bar -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pt-12">
+  <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-5" id="prodFilters">
+    <button type="button" data-filter="all" class="kx-filter-pill active px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 transition">All Products (9)</button>
+    <button type="button" data-filter="ai" class="kx-filter-pill px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-500 transition">AI &amp; Automation</button>
+    <button type="button" data-filter="infra" class="kx-filter-pill px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-500 transition">Cloud &amp; Security</button>
+    <button type="button" data-filter="platform" class="kx-filter-pill px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-500 transition">Platforms &amp; Packages</button>
+  </div>
+</section>
+
+<!-- 9 Product Categories Bento Grid with Unique 2D Vector Headers -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for p in products %}
+      <article data-tilt
+               data-prod-cat="{% if p.num == '01' or p.num == '02' or p.num == '09' %}ai{% elif p.num == '04' or p.num == '05' %}infra{% else %}platform{% endif %}"
+               class="prod-card {% if p.style == 'dark' %}bento-dark{% elif p.style == 'blue' %}bento-blue{% else %}bento-card{% endif %} p-7 flex flex-col justify-between gap-7 reveal">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg {% if p.style == 'white' %}bg-slate-100 text-slate-900{% elif p.style == 'blue' %}bg-white/20 text-white{% else %}bg-blue-600 text-white{% endif %}">
+              {{ p.num }}
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider {% if p.style == 'white' %}text-blue-600{% elif p.style == 'blue' %}text-blue-100{% else %}text-blue-400{% endif %}">
+              {{ p.category }}
+            </span>
+          </div>
+
+          <!-- 2D Vector Mini Header -->
+          <div class="kx-2d-stage {% if p.style == 'dark' %}bg-slate-900/90 border-white/10{% elif p.style == 'blue' %}bg-white/10 border-white/20{% else %}bg-slate-50{% endif %} p-2.5">
+            {% if p.num == '01' %}
+              <svg viewBox="0 0 240 68" class="w-full h-16 block"><rect x="24" y="14" width="110" height="22" rx="11" fill="#2563EB"/><rect x="106" y="38" width="110" height="20" rx="10" fill="#0F172A"/><circle cx="52" cy="25" r="2.5" fill="#FFF" class="kx-node-blink"/><circle cx="64" cy="25" r="2.5" fill="#FFF" class="kx-node-blink kx-node-d1"/><circle cx="76" cy="25" r="2.5" fill="#FFF" class="kx-node-blink kx-node-d2"/></svg>
+            {% elif p.num == '02' %}
+              <svg viewBox="0 0 240 68" class="w-full h-16 block"><path d="M50 34 H190" stroke="#38BDF8" stroke-width="2" class="kx-wave-line"/><circle cx="50" cy="34" r="9" fill="#2563EB"/><circle cx="120" cy="34" r="12" fill="#38BDF8" class="kx-node-blink"/><circle cx="190" cy="34" r="9" fill="#FFFFFF"/></svg>
+            {% elif p.num == '03' %}
+              <svg viewBox="0 0 240 68" class="w-full h-16 block"><rect x="24" y="14" width="192" height="12" rx="4" fill="#0F172A"/><rect x="24" y="31" width="92" height="24" rx="5" fill="#2563EB" opacity="0.9"/><rect x="124" y="31" width="92" height="24" rx="5" fill="#CBD5E1"/></svg>
+            {% elif p.num == '04' %}
+              <svg viewBox="0 0 240 68" class="w-full h-16 block"><polyline points="20,52 60,40 100,46 140,22 180,30 220,16" fill="none" stroke="#FFFFFF" stroke-width="2.5" class="kx-wave-line"/><circle cx="220" cy="16" r="4" fill="#FFFFFF" class="kx-node-blink"/></svg>
+            {% elif p.num == '05' %}
+              <svg viewBox="0 0 240 68" class="w-full h-16 block"><circle cx="120" cy="34" r="24" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 4" class="kx-radar-arm"/><path d="M120 14 L138 22 V36 C138 46 130 53 120 56 C110 53 102 46 102 36 V22 Z" fill="#2563EB"/></svg>
+            {% elif p.num == '06' %}
+              <svg viewBox="0 0 240 68" class="w-full h-16 block"><rect x="24" y="20" width="44" height="28" rx="6" fill="#0F172A"/><rect x="172" y="20" width="44" height="28" rx="6" fill="#2563EB"/><line x1="68" y1="34" x2="172" y2="34" stroke="#2563EB" stroke-width="2.5" class="kx-wave-line"/></svg>
+            {% elif p.num == '07' %}
+              <svg viewBox="0 0 240 68" class="w-full h-16 block"><rect x="38" y="34" width="44" height="22" rx="5" fill="#CBD5E1" class="kx-bar-anim"/><rect x="98" y="22" width="44" height="34" rx="5" fill="#2563EB" class="kx-bar-anim kx-bar-d1"/><rect x="158" y="12" width="44" height="44" rx="5" fill="#0F172A" class="kx-bar-anim kx-bar-d2"/></svg>
+            {% elif p.num == '08' %}
+              <svg viewBox="0 0 240 68" class="w-full h-16 block"><polygon points="120,12 180,30 120,48 60,30" fill="#2563EB"/><rect x="88" y="42" width="64" height="12" rx="4" fill="#0F172A"/></svg>
+            {% else %}
+              <svg viewBox="0 0 240 68" class="w-full h-16 block"><polyline points="20,44 64,44 82,18 98,54 114,28 134,44 180,44 196,24 214,44" fill="none" stroke="#38BDF8" stroke-width="2.5" class="kx-wave-line"/></svg>
+            {% endif %}
+          </div>
+
+          <h2 class="text-2xl font-extrabold tracking-tight">{{ p.title }}</h2>
+          <p class="text-sm leading-relaxed {% if p.style == 'white' %}text-slate-600{% elif p.style == 'blue' %}text-blue-50{% else %}text-slate-300{% endif %}">
+            {{ p.description }}
+          </p>
+        </div>
+        <div class="pt-4 border-t {% if p.style == 'white' %}border-slate-100{% elif p.style == 'blue' %}border-white/20{% else %}border-slate-800{% endif %}">
+          <a href="{% url 'consultation' %}" class="text-sm font-semibold inline-flex items-center gap-1.5 {% if p.style == 'white' %}text-slate-950 hover:text-blue-600{% else %}text-white hover:opacity-80{% endif %}">
+            Request Walkthrough <span>→</span>
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const pills = document.querySelectorAll("#prodFilters .kx-filter-pill");
+    const cards = document.querySelectorAll(".prod-card");
+    pills.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        pills.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        cards.forEach((c) => {
+          c.style.display = f === "all" || c.dataset.prodCat === f ? "" : "none";
+        });
+      });
+    });
+  });
+</script>
+{% endblock %}

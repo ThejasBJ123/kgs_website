@@ -1,0 +1,565 @@
+{% extends "base.html" %}
+{% block title %}Kaizentrix Global Solutions — Continuous Innovation. Global Impact.{% endblock %}
+
+{% block content %}
+<!-- Hero Section: Antimatter-Style Obsidian Dark + Giant Watermark + Three.js 3D Particle Sphere -->
+<section class="am-hero min-h-[82svh] flex flex-col justify-between border-b border-slate-800/80 -mt-[76px] pt-[96px]">
+  <div class="am-light-beam" aria-hidden="true"></div>
+  <div class="am-watermark" aria-hidden="true">KAIZENTRIX</div>
+  <div id="kxHeroParticles" class="absolute inset-0 z-[2] pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Top Spacer + Main Centered Typography -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-12 text-center space-y-6 my-auto">
+    <div class="hero-rise hero-rise-d1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-blue-200">
+      <span class="w-2 h-2 rounded-full bg-blue-400 pulse-dot"></span>
+      <span data-scramble="Kaizentrix Global Solutions Private Limited">Kaizentrix Global Solutions Private Limited</span>
+    </div>
+    <h1 class="hero-rise hero-rise-d2 text-[clamp(2.05rem,6vw,4.5rem)] font-black tracking-tight text-white leading-[1.06] drop-shadow-2xl break-words">
+      Continuous <em class="not-italic text-blue-400">Innovation.</em><br />
+      Global Impact.
+    </h1>
+    <p class="hero-rise hero-rise-d3 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+      We help businesses develop products, manage cloud infrastructure, strengthen security and build AI solutions, including Agentic AI &amp; AIOps. We also offer technology internships.
+    </p>
+  </div>
+
+  <!-- Bottom Bar: CTA Left + Animated Stats Right -->
+  <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-10 pt-6 flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-t border-white/10">
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="{% url 'consultation' %}" data-magnetic data-cursor-label="START" class="inline-flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-500 text-white px-7 py-3.5 text-sm font-semibold shadow-lg shadow-blue-600/35 transition">
+        Book a Consultation <span>→</span>
+      </a>
+      <a href="#htdSection" data-magnetic class="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white px-6 py-3.5 text-sm font-semibold transition">
+        Hire · Train · Deploy ↓
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10">
+      {% for stat in stats %}
+        <div>
+          <div data-counter="{{ stat.value }}" class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+            {{ stat.value }}
+          </div>
+          <div class="text-xs font-medium text-slate-400 mt-0.5">{{ stat.label }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Crisp White Infinite Technology Marquee -->
+<section class="bg-white py-8 border-b border-slate-200/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="marquee-wrapper py-2">
+      <div class="marquee-track text-xs font-mono font-bold uppercase tracking-widest text-slate-700">
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">Agentic AI</span>
+        <span class="px-4 py-2 rounded-full border border-blue-200 bg-blue-50 text-blue-700">AIOps</span>
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">Cloud Infrastructure</span>
+        <span class="px-4 py-2 rounded-full border border-slate-900 bg-slate-950 text-white">Security &amp; Compliance</span>
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">AWS / Azure / GCP</span>
+        <span class="px-4 py-2 rounded-full border border-blue-200 bg-blue-50 text-blue-700">Python · Django</span>
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">Java · Spring Boot</span>
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">Apache Spark</span>
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">React · Node.js</span>
+        <span class="px-4 py-2 rounded-full border border-slate-900 bg-slate-950 text-white">Zero Trust</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">Agentic AI</span>
+        <span class="px-4 py-2 rounded-full border border-blue-200 bg-blue-50 text-blue-700">AIOps</span>
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">Cloud Infrastructure</span>
+        <span class="px-4 py-2 rounded-full border border-slate-900 bg-slate-950 text-white">Security &amp; Compliance</span>
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">AWS / Azure / GCP</span>
+        <span class="px-4 py-2 rounded-full border border-blue-200 bg-blue-50 text-blue-700">Python · Django</span>
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">Java · Spring Boot</span>
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">Apache Spark</span>
+        <span class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50">React · Node.js</span>
+        <span class="px-4 py-2 rounded-full border border-slate-900 bg-slate-950 text-white">Zero Trust</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Distinct White-Theme 3D Isometric Stage: HIRE · TRAIN · DEPLOY · MODEL -->
+<section id="htdSection" class="dot-matrix text-slate-950 py-14 sm:py-16 border-b border-slate-200 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+      <div class="space-y-2 max-w-2xl">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">Interactive 3D Story</div>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-950">Hire · Train · Deploy · Model</h2>
+      </div>
+      <p id="htd3dScrollHint" class="text-sm font-medium text-slate-600 max-w-sm">
+        Tap or scroll through each step to see how Kaizentrix turns talent and data into production systems.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left (5 cols): Interactive Step Selector Cards (NOT an accordion!) -->
+      <div class="lg:col-span-5 space-y-3">
+        <button type="button" class="htd3d-step active w-full text-left" data-htd-step="0" data-cursor-label="HIRE">
+          <div class="flex items-start gap-3.5">
+            <span class="htd3d-step-num w-9 h-9 rounded-xl font-mono text-xs font-black flex items-center justify-center shrink-0">01</span>
+            <div class="space-y-1 min-w-0">
+              <div class="text-base font-black tracking-tight">Hire</div>
+              <p class="htd3d-step-desc text-xs sm:text-sm leading-relaxed">Structured interviews and skill screening select ambitious students &amp; engineers ready to grow.</p>
+            </div>
+          </div>
+          <div class="htd3d-bar"></div>
+        </button>
+
+        <button type="button" class="htd3d-step w-full text-left" data-htd-step="1" data-cursor-label="TRAIN">
+          <div class="flex items-start gap-3.5">
+            <span class="htd3d-step-num w-9 h-9 rounded-xl font-mono text-xs font-black flex items-center justify-center shrink-0">02</span>
+            <div class="space-y-1 min-w-0">
+              <div class="text-base font-black tracking-tight">Train</div>
+              <p class="htd3d-step-desc text-xs sm:text-sm leading-relaxed">Hands-on labs in Python, Java, Cloud &amp; AI/ML guided daily by experienced mentors.</p>
+            </div>
+          </div>
+          <div class="htd3d-bar"></div>
+        </button>
+
+        <button type="button" class="htd3d-step w-full text-left" data-htd-step="2" data-cursor-label="DEPLOY">
+          <div class="flex items-start gap-3.5">
+            <span class="htd3d-step-num w-9 h-9 rounded-xl font-mono text-xs font-black flex items-center justify-center shrink-0">03</span>
+            <div class="space-y-1 min-w-0">
+              <div class="text-base font-black tracking-tight">Deploy</div>
+              <p class="htd3d-step-desc text-xs sm:text-sm leading-relaxed">Launch project-tested engineers and cloud apps onto live enterprise systems with 99.9% SLA.</p>
+            </div>
+          </div>
+          <div class="htd3d-bar"></div>
+        </button>
+
+        <button type="button" class="htd3d-step w-full text-left" data-htd-step="3" data-cursor-label="MODEL">
+          <div class="flex items-start gap-3.5">
+            <span class="htd3d-step-num w-9 h-9 rounded-xl font-mono text-xs font-black flex items-center justify-center shrink-0">04</span>
+            <div class="space-y-1 min-w-0">
+              <div class="text-base font-black tracking-tight">Model</div>
+              <p class="htd3d-step-desc text-xs sm:text-sm leading-relaxed">Build, tune, and evaluate intelligent ML, LLM &amp; Agentic AI models that keep improving continuously.</p>
+            </div>
+          </div>
+          <div class="htd3d-bar"></div>
+        </button>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="{% url 'internships' %}" data-magnetic class="rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 text-xs font-semibold transition">Explore Student AI Lab →</a>
+          <a href="{% url 'consultation' %}" data-magnetic class="rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-950 px-5 py-2.5 text-xs font-semibold transition">Book Consultation</a>
+        </div>
+      </div>
+
+      <!-- Right (7 cols): Live Clear 3D Isometric Explanatory Stage -->
+      <div class="lg:col-span-7">
+        <div id="htd3dViewport" class="htd3d-viewport">
+          <div class="htd3d-grid-floor" aria-hidden="true"></div>
+
+          <!-- Top Stage Label -->
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between z-20 pointer-events-none">
+            <span id="htd3dBadge" class="text-[10px] font-mono font-bold px-3 py-1 rounded-full bg-slate-950 text-white shadow-sm">3D STAGE 01 / 04 · HIRE</span>
+            <span class="text-[10px] font-mono font-bold px-3 py-1 rounded-full bg-white/90 border border-blue-200 text-blue-700">INTERACTIVE 3D</span>
+          </div>
+
+          <div id="htd3dCamera" class="htd3d-camera">
+            <!-- 3D SCENE 01: HIRE — Talent Discovery Scanning Gate -->
+            <div class="htd3d-scene active" data-htd-scene="0">
+              <div class="relative flex flex-col sm:flex-row items-center gap-3 sm:gap-5">
+                <!-- Candidate Cards Entering -->
+                <div class="htd3d-float rounded-2xl bg-white border border-slate-200 shadow-xl p-3 sm:p-4 w-44 space-y-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-xs">S1</span>
+                    <div><div class="text-xs font-extrabold text-slate-950">Candidate</div><div class="text-[10px] font-mono text-slate-500">Python · SQL</div></div>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full w-11/12 bg-blue-600 rounded-full"></div></div>
+                  <div class="text-[10px] font-mono font-bold text-blue-600">SKILL MATCH · 98%</div>
+                </div>
+
+                <!-- 3D Scanning Gate -->
+                <div class="relative w-24 h-20 sm:h-36 rounded-2xl bg-slate-950 border-2 border-blue-500 shadow-2xl shadow-blue-600/30 flex flex-col items-center justify-center overflow-hidden">
+                  <div class="absolute inset-x-0 h-1 bg-sky-400 shadow-[0_0_16px_#38BDF8] htd3d-scanline"></div>
+                  <span class="text-[9px] font-mono font-bold text-blue-300 tracking-widest">KX GATE</span>
+                  <span class="text-lg font-black text-white mt-0.5 sm:mt-1">✓</span>
+                </div>
+
+                <!-- Hired Output Badge -->
+                <div class="htd3d-float rounded-2xl bg-blue-600 text-white shadow-2xl shadow-blue-600/35 p-3 sm:p-4 w-44 space-y-1">
+                  <div class="text-[10px] font-mono uppercase tracking-widest text-blue-100">Verified</div>
+                  <div class="text-sm sm:text-base font-black">SELECTED · HIRED</div>
+                  <div class="text-[10px] font-mono text-blue-100">Ready for Training →</div>
+                </div>
+              </div>
+              <div class="hidden sm:block mt-7 text-xs font-mono font-semibold text-slate-500">Move cursor across stage for 3D tilt</div>
+            </div>
+
+            <!-- 3D SCENE 02: TRAIN — 3D Floating Isometric Skill Stack -->
+            <div class="htd3d-scene" data-htd-scene="1">
+              <div class="flex flex-col items-center gap-6">
+                <div class="htd3d-iso-stack">
+                  <div class="htd3d-slab htd3d-slab-1"><span>LAYER 01</span><span>CLOUD &amp; DB</span></div>
+                  <div class="htd3d-slab htd3d-slab-2"><span>LAYER 02</span><span>AI &amp; ML LABS</span></div>
+                  <div class="htd3d-slab htd3d-slab-3"><span>LAYER 03</span><span>PYTHON / JAVA</span></div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 pt-2">
+                  <span class="px-3 py-1 rounded-full bg-white border border-blue-200 text-[10px] font-mono font-bold text-blue-700 shadow-sm">Daily Code Reviews</span>
+                  <span class="px-3 py-1 rounded-full bg-slate-950 text-[10px] font-mono font-bold text-sky-300 shadow-sm">1-on-1 Mentors</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3D SCENE 03: DEPLOY — 3D Cloud Launch & Orbital Endpoints -->
+            <div class="htd3d-scene" data-htd-scene="2">
+              <div class="relative flex items-center justify-center w-56 h-56 sm:w-64 sm:h-64">
+                <!-- Orbital Ring -->
+                <div class="absolute w-52 h-52 sm:w-60 sm:h-60 rounded-full border-2 border-dashed border-blue-400/70 htd3d-orbit"></div>
+                <div class="absolute w-36 h-36 sm:w-40 sm:h-40 rounded-full border border-blue-600/40 htd3d-ring-pulse"></div>
+                <!-- Central Cloud Cube -->
+                <div class="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-blue-600 to-slate-950 text-white shadow-2xl shadow-blue-600/40 flex flex-col items-center justify-center gap-1 htd3d-float">
+                  <span class="text-[11px] sm:text-xs font-mono text-sky-300 font-bold">LIVE</span>
+                  <span class="text-xs sm:text-sm font-black tracking-tight">99.9% SLA</span>
+                </div>
+                <!-- 3 Floating Regional Chips -->
+                <span class="absolute top-0 left-4 sm:-top-1 sm:left-6 px-2.5 py-1 rounded-xl bg-white border border-slate-200 shadow-md text-[10px] font-mono font-bold text-slate-900">BLR HQ</span>
+                <span class="absolute bottom-1 left-0 sm:bottom-2 sm:-left-4 px-2.5 py-1 rounded-xl bg-slate-950 text-sky-300 shadow-md text-[10px] font-mono font-bold">CLOUD EDGE</span>
+                <span class="absolute top-1/2 -right-2 sm:-right-6 -translate-y-1/2 px-2.5 py-1 rounded-xl bg-blue-600 text-white shadow-md text-[10px] font-mono font-bold">GLOBAL</span>
+              </div>
+            </div>
+
+            <!-- 3D SCENE 04: MODEL — 3D Neural Network Layers & AI Evaluation -->
+            <div class="htd3d-scene" data-htd-scene="3">
+              <div class="flex flex-col items-center gap-5 sm:gap-6">
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-5">
+                  <div class="htd3d-float rounded-2xl bg-white border border-slate-200 shadow-lg p-3 sm:p-3.5 text-center w-[78px] sm:w-24 space-y-2">
+                    <div class="text-[9px] font-mono font-bold text-slate-500">INPUT</div>
+                    <div class="flex flex-col items-center gap-1.5"><span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-slate-900"></span><span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-blue-600"></span><span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-slate-900"></span></div>
+                  </div>
+                  <span class="text-blue-600 font-black text-base sm:text-lg">→</span>
+                  <div class="htd3d-float rounded-2xl bg-slate-950 border-2 border-blue-500 shadow-2xl shadow-blue-600/30 p-3 sm:p-4 text-center w-[92px] sm:w-28 space-y-2">
+                    <div class="text-[9px] font-mono font-bold text-sky-400">NEURAL</div>
+                    <div class="grid grid-cols-2 gap-1.5 justify-items-center">
+                      <span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-blue-500 kx-node-blink"></span>
+                      <span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-sky-400 kx-node-blink kx-node-d1"></span>
+                      <span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-sky-400 kx-node-blink kx-node-d2"></span>
+                      <span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-blue-500 kx-node-blink"></span>
+                    </div>
+                  </div>
+                  <span class="text-blue-600 font-black text-base sm:text-lg">→</span>
+                  <div class="htd3d-float rounded-2xl bg-blue-600 text-white shadow-xl p-3 sm:p-3.5 text-center w-[78px] sm:w-24 space-y-1">
+                    <div class="text-[9px] font-mono font-bold text-blue-100">OUTPUT</div>
+                    <div class="text-xs sm:text-sm font-black">AI AGENT</div>
+                    <div class="text-[8px] sm:text-[9px] font-mono text-sky-200">EVAL OK</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-white border border-blue-200 text-[10px] font-mono font-bold text-blue-700 shadow-sm">LLM Tuning</span>
+                  <span class="px-3 py-1 rounded-full bg-slate-950 text-[10px] font-mono font-bold text-white shadow-sm">Predictive ML</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Services: Antimatter Morphing 3D Particle Sculpture + Expandable Accordion Deck -->
+<section id="servicesSection" class="bg-[#050508] text-white py-14 sm:py-16 border-y border-slate-800/80 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+      <div class="space-y-2 max-w-2xl">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-400">Interactive Capabilities</div>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white">Our Services</h2>
+      </div>
+      <p class="text-sm text-slate-400 max-w-sm">
+        Hover or click any card to watch the 3D particle sculpture morph into each technology discipline.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left: Morphing 3D Particle Cloud -->
+      <div class="lg:col-span-4 flex flex-col items-center justify-center">
+        <div id="kxServiceMorph" class="w-full max-w-[340px] h-[250px] sm:h-[320px] lg:h-[360px]"></div>
+        <div class="text-[11px] font-mono uppercase tracking-widest text-blue-300/70 text-center">Real-Time Three.js Particle Morph</div>
+      </div>
+
+      <!-- Right: Horizontal Expandable Electric-Blue Accordion Deck -->
+      <div class="lg:col-span-8">
+        <div class="am-deck">
+          <div class="am-service-card active" data-shape="cloud" data-cursor-label="VIEW">
+            <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-blue-200">01</span><span class="am-chevron text-base font-light opacity-80">+</span></div>
+            <div class="space-y-3">
+              <h3 class="text-lg sm:text-xl font-extrabold leading-tight">Cloud &amp; Infra</h3>
+              <div class="am-expanded space-y-3">
+                <p class="text-xs sm:text-sm text-blue-50 leading-relaxed">Plan cloud architecture, migrate applications and manage infrastructure as your business grows.</p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white/15">AWS</span><span class="px-2 py-0.5 rounded bg-white/15">Azure</span><span class="px-2 py-0.5 rounded bg-white/15">GCP</span>
+                </div>
+                <a href="{% url 'services' %}#cloud-infrastructure" class="inline-block text-xs font-bold text-white underline underline-offset-4">Learn more →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="am-service-card" data-shape="shield" data-cursor-label="VIEW">
+            <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-blue-400">02</span><span class="am-chevron text-base font-light opacity-80">+</span></div>
+            <div class="space-y-3">
+              <h3 class="text-lg sm:text-xl font-extrabold leading-tight">Security</h3>
+              <div class="am-expanded space-y-3">
+                <p class="text-xs sm:text-sm text-blue-50 leading-relaxed">Assess security risks, monitor threats and put compliance requirements into practice.</p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white/15">Zero Trust</span><span class="px-2 py-0.5 rounded bg-white/15">IAM</span><span class="px-2 py-0.5 rounded bg-white/15">SOC</span>
+                </div>
+                <a href="{% url 'services' %}#security-compliance" class="inline-block text-xs font-bold text-white underline underline-offset-4">Learn more →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="am-service-card" data-shape="dna" data-cursor-label="VIEW">
+            <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-blue-400">03</span><span class="am-chevron text-base font-light opacity-80">+</span></div>
+            <div class="space-y-3">
+              <h3 class="text-lg sm:text-xl font-extrabold leading-tight">Data &amp; AI</h3>
+              <div class="am-expanded space-y-3">
+                <p class="text-xs sm:text-sm text-blue-50 leading-relaxed">Build data pipelines, predictive models and Agentic AI workflows for business tasks.</p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white/15">Agentic AI</span><span class="px-2 py-0.5 rounded bg-white/15">AIOps</span><span class="px-2 py-0.5 rounded bg-white/15">Spark</span>
+                </div>
+                <a href="{% url 'services' %}#data-ai" class="inline-block text-xs font-bold text-white underline underline-offset-4">Learn more →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="am-service-card" data-shape="bars" data-cursor-label="VIEW">
+            <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-blue-400">04</span><span class="am-chevron text-base font-light opacity-80">+</span></div>
+            <div class="space-y-3">
+              <h3 class="text-lg sm:text-xl font-extrabold leading-tight">Managed IT</h3>
+              <div class="am-expanded space-y-3">
+                <p class="text-xs sm:text-sm text-blue-50 leading-relaxed">24/7 proactive monitoring and support keeping your global operations healthy.</p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white/15">24/7 NOC</span><span class="px-2 py-0.5 rounded bg-white/15">99.9% SLA</span>
+                </div>
+                <a href="{% url 'services' %}#managed-it-services" class="inline-block text-xs font-bold text-white underline underline-offset-4">Learn more →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="am-service-card" data-shape="code" data-cursor-label="VIEW">
+            <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-blue-400">05</span><span class="am-chevron text-base font-light opacity-80">+</span></div>
+            <div class="space-y-3">
+              <h3 class="text-lg sm:text-xl font-extrabold leading-tight">Engineering</h3>
+              <div class="am-expanded space-y-3">
+                <p class="text-xs sm:text-sm text-blue-50 leading-relaxed">Design, build and test enterprise software products from concept to launch.</p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white/15">Django</span><span class="px-2 py-0.5 rounded bg-white/15">Spring</span><span class="px-2 py-0.5 rounded bg-white/15">React</span>
+                </div>
+                <a href="{% url 'services' %}#product-development" class="inline-block text-xs font-bold text-white underline underline-offset-4">Learn more →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="am-service-card" data-shape="cap" data-cursor-label="VIEW">
+            <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-blue-400">06</span><span class="am-chevron text-base font-light opacity-80">+</span></div>
+            <div class="space-y-3">
+              <h3 class="text-lg sm:text-xl font-extrabold leading-tight">Internships</h3>
+              <div class="am-expanded space-y-3">
+                <p class="text-xs sm:text-sm text-blue-50 leading-relaxed">Practical project experience in Python, Java, Data Engineering and AI/ML.</p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white/15">Hire</span><span class="px-2 py-0.5 rounded bg-white/15">Train</span><span class="px-2 py-0.5 rounded bg-white/15">Deploy</span>
+                </div>
+                <a href="{% url 'internships' %}" class="inline-block text-xs font-bold text-white underline underline-offset-4">Explore →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Featured Projects Showcase (White Theme Contrast) -->
+<section id="projectsSection" class="bg-white text-slate-950 py-14 sm:py-16 border-b border-slate-200 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">Representative Showcases</div>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-950">Featured Projects</h2>
+      </div>
+      <a href="{% url 'projects' %}" class="text-sm font-semibold text-blue-600 hover:text-blue-700">Open full portfolio →</a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- Hoverable Numbered List -->
+      <div class="lg:col-span-7 border-t border-slate-200">
+        {% for p in projects %}
+          <div class="am-case-row am-case-row-light {% if forloop.first %}active{% endif %} py-5 pr-3 flex items-center justify-between gap-4"
+               data-num="{{ p.num }}"
+               data-cat="{{ p.category_label }}"
+               data-title="{{ p.title }}"
+               data-summary="{{ p.summary }}"
+               data-metric="{{ p.metric }}"
+               data-metriclabel="{{ p.metric_label }}"
+               data-tech="{{ p.tech|join:', ' }}">
+            <div class="flex items-center gap-4 min-w-0">
+              <span class="font-mono text-xs font-bold text-slate-400">{{ p.num }}</span>
+              <div class="min-w-0">
+                <div class="text-base sm:text-lg font-bold text-slate-950 truncate">{{ p.title }}</div>
+                <div class="text-[11px] font-mono font-semibold text-blue-600 mt-0.5">{{ p.category_label }}</div>
+              </div>
+            </div>
+            <span class="text-blue-600 text-lg shrink-0">↗</span>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Right Dynamic Dark Border-Beam Preview Card -->
+      <div class="lg:col-span-5 lg:sticky lg:top-28">
+        {% with first=projects.0 %}
+          <div class="beam-card shadow-2xl shadow-blue-600/15">
+            <div class="beam-card-inner p-7 sm:p-8 space-y-6">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span id="amPvNum" class="px-2.5 py-1 rounded bg-blue-600 text-white font-bold">{{ first.num }}</span>
+                <span id="amPvCat" class="text-blue-300 uppercase tracking-wider">{{ first.category_label }}</span>
+              </div>
+              <div class="space-y-2">
+                <h3 id="amPvTitle" class="text-2xl font-black tracking-tight text-white leading-snug">{{ first.title }}</h3>
+                <p id="amPvSummary" class="text-sm text-slate-300 leading-relaxed">{{ first.summary }}</p>
+              </div>
+              <div id="amPvTech" class="flex flex-wrap gap-1.5">
+                {% for t in first.tech %}
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/10 text-blue-200 border border-white/10">{{ t }}</span>
+                {% endfor %}
+              </div>
+              <div class="pt-5 border-t border-white/10 flex items-end justify-between">
+                <div>
+                  <div id="amPvMetric" class="text-3xl font-black text-blue-400 leading-none">{{ first.metric }}</div>
+                  <div id="amPvMetricLabel" class="text-xs text-slate-400 mt-1">{{ first.metric_label }}</div>
+                </div>
+                <a href="{% url 'projects' %}" class="text-xs font-bold text-white hover:text-blue-300">Explore →</a>
+              </div>
+            </div>
+          </div>
+        {% endwith %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How We Work at Kaizentrix — Animated "THE KAIZENTRIX WAY" Orbital Wheel -->
+<section class="fine-grid border-y border-slate-200 py-20 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+    <div class="text-center max-w-2xl mx-auto space-y-2 reveal">
+      <div class="text-xs font-bold uppercase tracking-widest text-blue-600">Kaizen Methodology</div>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-950">How We Work at Kaizentrix</h2>
+      <p class="text-slate-600">Our ten Kaizen principles guide how we plan projects, work with customers and improve delivery. Select a principle to read more.</p>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-10 items-center">
+      <!-- Desktop / Tablet Scaled Circular Wheel -->
+      <div class="xl:col-span-8 flex items-center justify-center reveal">
+        <div class="hidden md:flex kx-wheel-wrap">
+          <div id="kxWheelStage" class="kx-wheel-stage">
+          <div class="kx-ring-outer"></div>
+          <div class="kx-ring-dashed"></div>
+
+          <!-- Center Sphere -->
+          <div class="kx-center-sphere">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-200">THE</span>
+            <span class="text-lg font-black tracking-wide leading-tight mt-0.5">KAIZENTRIX</span>
+            <span class="text-base font-extrabold tracking-widest leading-tight">WAY</span>
+            <span class="w-12 h-px bg-white/35 my-2"></span>
+            <span class="text-[10px] font-medium text-blue-100">Learn · Improve · Innovate</span>
+          </div>
+
+          <!-- 10 Orbital Principle Nodes -->
+          {% for p in principles %}
+            <button type="button"
+                    data-kx-node
+                    data-index="{{ forloop.counter0 }}"
+                    data-angle="{{ p.angle }}"
+                    data-pos="{{ p.label_pos }}"
+                    data-num="{{ p.num }}"
+                    data-title="{{ p.title }}"
+                    data-summary="{{ p.summary }}"
+                    data-gradient="{{ p.gradient }}"
+                    style="background:{{ p.gradient }}; --node-glow:{{ p.glow }}; box-shadow: 0 12px 24px -8px {{ p.glow }};"
+                    class="kx-node-btn {% if forloop.first %}active{% endif %}"
+                    aria-label="{{ p.num }}. {{ p.title }}">
+              {% if p.icon == 'heart' %}
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              {% elif p.icon == 'bulb' %}
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18h6m-5 4h4M12 2a7 7 0 0 0-4 12.74V16h8v-1.26A7 7 0 0 0 12 2z"/></svg>
+              {% elif p.icon == 'rocket' %}
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+              {% elif p.icon == 'compass' %}
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              {% elif p.icon == 'target' %}
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              {% elif p.icon == 'award' %}
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              {% elif p.icon == 'eye' %}
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              {% elif p.icon == 'star' %}
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon stroke-linejoin="round" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              {% elif p.icon == 'chart' %}
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              {% else %}
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              {% endif %}
+              <span class="text-[10px] font-black leading-none mt-0.5">{{ p.num }}</span>
+            </button>
+            <div data-kx-label="{{ forloop.counter0 }}" class="kx-node-label {% if forloop.first %}active{% endif %}">{{ p.title }}</div>
+          {% endfor %}
+          </div>
+        </div>
+
+        <!-- Mobile / Compact Grid Fallback -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 md:hidden w-full">
+          {% for p in principles %}
+            <button type="button"
+                    data-kx-mobile
+                    data-index="{{ forloop.counter0 }}"
+                    data-num="{{ p.num }}"
+                    data-title="{{ p.title }}"
+                    data-summary="{{ p.summary }}"
+                    data-gradient="{{ p.gradient }}"
+                    class="kx-mobile-principle bento-card p-3 flex flex-col items-center text-center gap-2">
+              <span class="w-11 h-11 rounded-full text-white flex items-center justify-center font-black text-xs shadow-md" style="background:{{ p.gradient }};">{{ p.num }}</span>
+              <span class="text-[11px] font-bold text-slate-800 leading-tight">{{ p.title }}</span>
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Active Principle Detail Card -->
+      <div class="xl:col-span-4 reveal">
+        <div id="principleDetailCard" class="rounded-3xl p-8 sm:p-10 text-white shadow-2xl space-y-4 transition-all duration-500" style="background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);">
+          <div class="inline-flex items-center gap-2 text-xs font-mono font-bold px-3 py-1 rounded-full bg-white/20 border border-white/25">
+            PRINCIPLE <span id="principleDetailNum">01</span> / 10
+          </div>
+          <h3 id="principleDetailTitle" class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">Customer First, Always</h3>
+          <p id="principleDetailSummary" class="text-white/90 text-sm sm:text-base leading-relaxed">
+            Every decision, architecture choice, and release starts with the outcomes that matter most to our customers.
+          </p>
+          <div class="pt-4 border-t border-white/20 flex items-center justify-between text-xs font-medium text-white/80">
+            <span>The Kaizentrix Way</span>
+            <span class="font-mono">Click or hover a node</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Discuss Your Needs CTA Box + Glowing Horizon Arc -->
+<section class="bg-[#050508] text-white pt-16 pb-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="am-horizon-arc text-center space-y-6 pb-12">
+      <div class="text-xs font-mono uppercase tracking-widest text-blue-400">Start a Conversation</div>
+      <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white max-w-3xl mx-auto leading-tight">
+        Discuss Your Needs
+      </h2>
+      <p class="text-slate-300 text-base leading-relaxed max-w-2xl mx-auto">
+        Talk to our team about product development, cloud, security, AI or internship opportunities. We’ll help you explore the next steps.
+      </p>
+      <div class="pt-2">
+        <a href="{% url 'consultation' %}" data-magnetic data-cursor-label="BOOK" class="inline-flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 text-sm font-semibold shadow-xl shadow-blue-600/35 transition">
+          Book a Consultation <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
